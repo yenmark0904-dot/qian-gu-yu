@@ -2,9 +2,9 @@
 
 - 文件名稱：07_TECH_ARCHITECTURE.md
 - 負責部門：天工
-- 文件版本：v1.1
-- 最後更新日期：2026-11-26
-- 資料來源及對應程式檔案：`package.json`、`vite.config.ts`、`tsconfig.json`、`vercel.json`、`netlify.toml`、`src/routes/`、`src/lib/`、`src/game/store.ts`、`shengong-store.server.ts`、`migrations/`、`.gitignore`；git 設定（唯讀）；天工 r2 提交＋天樞審核
+- 文件版本：v1.2
+- 最後更新日期：2026-12-08
+- 資料來源及對應程式檔案：`package.json`、`vite.config.ts`、`tsconfig.json`、`vercel.json`、`netlify.toml`、`src/routes/`、`src/lib/`、`src/game/store.ts`、`shengong-store.server.ts`、`migrations/`、`.gitignore`；git 設定（唯讀）；天工 r2 提交＋天樞審核；製作人 2026-12-08 核准
 
 ## 目前正式設定
 
@@ -30,14 +30,14 @@
 
 ## 已知問題
 
-- 原始碼未發現寫死的 API 金鑰；本地 gitignored 的 `.env.local` 含 `VERCEL_OIDC_TOKEN`（不摘錄內容），建議確認是否應移除或輪替。
+- 原始碼未發現寫死的 API 金鑰；本地 gitignored 的 `.env.local` 含 `VERCEL_OIDC_TOKEN`（不摘錄內容）。D-20261208-005 已核准輪換該 token 並刪除本機檔，**待天工執行**；本輪不刪檔、不接觸憑證。
 - 預設 `npm test` 含平台／OG 腳本測試，歷史紀錄有失敗；遊戲測試另有分項指令，與預設指令不完全重合。
-- H08 #17（天樞 2026-11-26 核實）：`.gitignore` 第 27 行 `artifacts/` 為未定位規則，`git check-ignore -v public/artifacts/tiema-hanfeng.png` 命中該行；`git ls-files public/artifacts` 與 commit `2a0fff6` 均為 0。工作樹磁碟上的命器圖因此不會進公開 repo。待天工提修正方案、製作人核准後再改（本輪不改 `.gitignore` 或程式）。
+- H08 #17（天樞 2026-11-26 核實，情況未變）：`.gitignore` 第 27 行 `artifacts/` 為未定位規則，仍排除 `public/artifacts/`，git 追蹤為 0。D-20261208-001 已核准：先做專案外備份，再修正 `.gitignore`（只忽略根目錄 scratch），把 `public/artifacts` 納入 git。**待天工執行**；本輪不改 `.gitignore` 或程式、不做 git 寫入。
 
 ## 待確認事項
 
-- 正式站 Redis／DATABASE_URL 是否已設定。
-- 知識庫是否納入 git。
+- 正式站 Redis／DATABASE_URL 是否已設定：已核准唯讀調查（D-20261208-003／QGY-20261125-001），待天工執行。
+- 知識庫納入 git（先不含 `_submissions/`）已由 D-20261208-002 核准，待天工執行。本輪未執行 git 寫入。
 - auth 在正式環境的實際開關。
 
 ## 修改紀錄
@@ -53,3 +53,13 @@
   - 修改原因：天工歷史移轉 r2（`_submissions/tiangong/20261126-history-r2/`）C 類 9 項複核通過後，寫入已證實或已標可信度的 A 類客觀資料；B 類未寫入。
   - 是否涉及正式規格變更：否（補錄客觀歷程、索引與待決事項；未改正式規則或數值）
   - 是否已取得製作人核准：A 類由製作人指定天樞寫入；B 類未寫入，仍待裁決
+
+- 2026-12-08（天樞）：
+  - 更新日期：2026-12-08（台北時間 UTC+8）
+  - 負責部門：天樞（指定寫入人）
+  - 修改文件：07_TECH_ARCHITECTURE.md
+  - 修改內容：將命器圖入 git、知識庫入 git、OIDC 輪換與深宮榜調查改為已核准／待天工執行。
+  - 資料來源：製作人 2026-12-08 核准
+  - 修改原因：登錄製作人同日以自己的話核准之五項決策（D-20261208-001～005）。本輪只更新知識庫，不做 git 寫入，不改程式或 `.gitignore`，不刪除任何檔案。
+  - 是否涉及正式規格變更：是（政策與授權；執行仍待天工。閘門加強做法尚待提案核准）
+  - 是否已取得製作人核准：是（D-20261208-001～005）；B1–B6、B8 仍待裁決，未改動
