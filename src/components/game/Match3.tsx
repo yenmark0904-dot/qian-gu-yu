@@ -115,7 +115,6 @@ import {
   JADE_NAMES,
   LEVELS,
   MAX_STARS,
-  REPLAY_INK,
   VOLUME_AWARD_INK,
   finalScore,
   goalStatus,
@@ -2059,9 +2058,12 @@ function Intro({
             <p className="mt-2 flex items-center justify-center gap-1 text-sm">
               {best?.stars ? (
                 <>
-                  已得 <span className="text-gold">{"★".repeat(best.stars)}</span> ·{" "}
-                  {best.stars < 3 ? "補星再得每星" : "重玩"} <MoYu label />{" "}
-                  {best.stars < 3 ? per : REPLAY_INK}
+                  已得 <span className="text-gold">{"★".repeat(best.stars)}</span>
+                  {best.stars < 3 ? (
+                    <>
+                      {" "}· 補星再得每星 <MoYu label /> {per}
+                    </>
+                  ) : null}
                 </>
               ) : (
                 <>
@@ -2373,7 +2375,7 @@ function LevelDone({
                 {result.note}
               </p>
             ) : null}
-            {tower ? null : (
+            {tower ? null : result.reward > 0 ? (
               <>
                 <p
                   className={cn(
@@ -2387,12 +2389,10 @@ function LevelDone({
                 <p className={cn("mt-1 text-xs text-muted", !done && "invisible")}>
                   {result.prevStars === 0
                     ? `首次過關 · 每星 ${rewardPerStar(def.id)}`
-                    : result.stars > result.prevStars
-                      ? `補足 ${result.stars - result.prevStars} 星`
-                      : "重玩小賞"}
+                    : `補足 ${result.stars - result.prevStars} 星`}
                 </p>
               </>
-            )}
+            ) : null}
           </>
         ) : (
           <>

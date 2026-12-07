@@ -45,8 +45,6 @@ export const MOVE_BONUS_MULT = 2;
 /** First-clear 墨玉 per star = REWARD_BASE + REWARD_STEP × level. */
 export const REWARD_BASE = 40;
 export const REWARD_STEP = 4;
-/** Replaying a cleared level without improving its stars. */
-export const REPLAY_INK = 20;
 
 const S = (target: number): Goal => ({ type: "score", target });
 const C = (kind: number, count: number): Goal => ({ type: "collect", kind, count });
@@ -235,13 +233,13 @@ export function rewardPerStar(id: number) {
 
 /**
  * 墨玉 for a clear: the first clear pays per star; a later clear with more stars
- * pays only the new stars; any other replay pays REPLAY_INK.
+ * pays only the new stars; any other replay (no star gain, or fewer stars) pays 0.
  */
 export function levelReward(id: number, prevStars: number, stars: number) {
   const per = rewardPerStar(id);
   if (prevStars <= 0) return per * stars;
   if (stars > prevStars) return per * (stars - prevStars);
-  return REPLAY_INK;
+  return 0;
 }
 
 export type LevelRecord = { stars: number; best: number };
