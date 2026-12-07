@@ -24,7 +24,7 @@ coverage/
 # local scratch: screenshots, attachments, generated artifacts, test saves, logs
 screenshots/
 attachments/
-artifacts/
+/artifacts/
 test-results/
 playwright-report/
 *.log
@@ -44,3 +44,6 @@ ui-v11-preservation.json
 raid-balance.json
 voice-zh-generation.json
 voice-zh-preview-*.mp3
+
+# knowledge base: submissions are staged by 天樞 review, not tracked
+knowledge-base/_submissions/
