@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="命器（圖未成）">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#3a2f22"/>
+      <stop offset="1" stop-color="#120f0c"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d9a3"/>
+      <stop offset="1" stop-color="#a7834a"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="18" fill="url(#g)"/>
+  <rect x="10" y="10" width="180" height="180" rx="12" fill="none" stroke="url(#gold)" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="18" y="18" width="164" height="164" rx="8" fill="none" stroke="url(#gold)" stroke-opacity=".25" stroke-dasharray="2 5"/>
+  <circle cx="100" cy="92" r="44" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="100" cy="92" r="30" fill="#d8c79a" fill-opacity=".08" stroke="url(#gold)" stroke-opacity=".6"/>
+  <path d="M100 56 L108 84 L136 92 L108 100 L100 128 L92 100 L64 92 L92 84 Z" fill="url(#gold)" fill-opacity=".7"/>
+  <text x="100" y="166" text-anchor="middle" font-family="serif" font-size="18" fill="#e9d9b4" letter-spacing="6">命器</text>
+</svg>

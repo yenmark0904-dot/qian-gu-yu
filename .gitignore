@@ -24,7 +24,7 @@ coverage/
 # local scratch: screenshots, attachments, generated artifacts, test saves, logs
 screenshots/
 attachments/
-artifacts/
+/artifacts/
 test-results/
 playwright-report/
 *.log
