@@ -264,9 +264,22 @@ test("level goals, stars and rewards", () => {
   assert.equal(starsFor(l8, l8.stars[1]), 3);
 
   assert.equal(rewardPerStar(1), 44);
+  // first clear: per × stars
+  assert.equal(levelReward(1, 0, 1), 44);
+  assert.equal(levelReward(1, 0, 2), 88);
   assert.equal(levelReward(1, 0, 3), 132);
+  // star gains: per × new stars only
+  assert.equal(levelReward(1, 1, 2), 44);
   assert.equal(levelReward(1, 1, 3), 88);
-  assert.equal(levelReward(1, 3, 3), 20);
+  assert.equal(levelReward(1, 2, 3), 44);
+  // no-star-gain replay, at 1/2/3 stars, pays 0
+  assert.equal(levelReward(1, 1, 1), 0);
+  assert.equal(levelReward(1, 2, 2), 0);
+  assert.equal(levelReward(1, 3, 3), 0);
+  // replay with fewer stars also pays 0
+  assert.equal(levelReward(1, 3, 1), 0);
+  assert.equal(levelReward(1, 3, 2), 0);
+  assert.equal(levelReward(1, 2, 1), 0);
   assert.equal(isUnlocked(1, {}), true);
   assert.equal(isUnlocked(2, {}), false);
   assert.equal(isUnlocked(2, { "1": { stars: 1, best: 100 } }), true);
@@ -343,11 +356,18 @@ test("第 31–50 關: an old 30-level save keeps its progress and unlocks 31 in
   assert.equal(isUnlocked(31, { ...old, "30": { stars: 0, best: 0 } }), false);
   assert.equal(isUnlocked(50, { ...old, "49": { stars: 1, best: 1 } }), true);
   assert.equal(levelById(51), null);
-  // first-clear 墨玉 follows the same per-star formula; replays still pay only REPLAY_INK
+  // first-clear 墨玉 follows the same per-star formula; no-star-gain replays pay 0
   assert.equal(rewardPerStar(50), 240);
+  assert.equal(levelReward(50, 0, 1), 240);
+  assert.equal(levelReward(50, 0, 2), 480);
   assert.equal(levelReward(50, 0, 3), 720);
+  assert.equal(levelReward(50, 1, 2), 240);
+  assert.equal(levelReward(50, 1, 3), 480);
   assert.equal(levelReward(50, 2, 3), 240);
-  assert.equal(levelReward(50, 3, 3), 20);
+  assert.equal(levelReward(50, 1, 1), 0);
+  assert.equal(levelReward(50, 2, 2), 0);
+  assert.equal(levelReward(50, 3, 3), 0);
+  assert.equal(levelReward(50, 3, 1), 0);
 });
 
 test("第 31–50 關 ramp up: fewer spare moves, more ice, every new level winnable from its start", () => {
